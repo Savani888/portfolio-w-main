@@ -11,7 +11,7 @@ const ACHIEVEMENTS = [
 
 export function Achievements() {
   return (
-    <section className="py-24 relative bg-black/40 border-y border-white/5">
+    <section className="py-24 relative bg-white/35 border-y border-primary/10">
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="grid md:grid-cols-2 gap-12">
           
@@ -20,7 +20,7 @@ export function Achievements() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl font-bold text-white flex items-center gap-3 mb-8">
+            <h2 className="text-2xl font-bold text-foreground flex items-center gap-3 mb-8">
               <Award className="text-primary" />
               Certifications & Awards
             </h2>
@@ -41,21 +41,29 @@ export function Achievements() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h2 className="text-2xl font-bold text-white flex items-center gap-3 mb-8">
+            <h2 className="text-2xl font-bold text-foreground flex items-center gap-3 mb-8">
               <BookOpen className="text-primary" />
-              Publications
+              Publication
             </h2>
             
             <div className="p-6 rounded-2xl glass-panel border border-white/10 hover:border-primary/50 transition-colors">
-              <h3 className="text-lg font-semibold text-white mb-2 leading-snug">
+              <h3 className="text-lg font-semibold text-foreground mb-2 leading-snug">
                 "Multidisciplinary Emerging Trends in Engineering and Technology"
               </h3>
               <p className="text-sm text-muted-foreground mb-4">
-                ICMETET 2024, ISBM College, August 2024
+                ICMETET 2024 · ISBM College of Engineering, Pune · August 2024
               </p>
-              <div className="inline-flex items-center px-3 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-secondary">
+              <div className="inline-flex items-center px-3 py-1 rounded bg-secondary/5 border border-secondary/15 text-xs font-mono text-secondary">
                 DOI: 10.17492/jpi.ISBM.082401
               </div>
+              <a
+                href="https://doi.org/10.17492/jpi.ISBM.082401"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex text-sm text-primary hover:text-white transition-colors"
+              >
+                View publication →
+              </a>
             </div>
           </motion.div>
 

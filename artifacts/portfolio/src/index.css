@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -58,8 +58,9 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: 'Geist', sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'DM Mono', monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -67,39 +68,280 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Force dark mode */
 :root {
-  --background: 240 10% 4%;
-  --foreground: 210 40% 98%;
-  --card: 240 10% 6%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 240 10% 12%;
-  --popover: 240 10% 6%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 240 10% 12%;
-  --primary: 260 100% 60%;
+  --background: 30 55% 98%;
+  --foreground: 263 28% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 263 28% 18%;
+  --card-border: 328 34% 90%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 263 28% 18%;
+  --popover-border: 328 34% 90%;
+  --primary: 333 72% 48%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 200 100% 50%;
+  --secondary: 263 61% 55%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 240 10% 10%;
-  --muted-foreground: 240 10% 60%;
-  --accent: 260 100% 60%;
+  --muted: 330 35% 95%;
+  --muted-foreground: 263 12% 43%;
+  --accent: 263 61% 55%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 240 10% 12%;
-  --input: 240 10% 12%;
-  --ring: 260 100% 60%;
+  --destructive: 0 72% 54%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 328 28% 88%;
+  --input: 328 28% 88%;
+  --ring: 333 72% 48%;
   
-  --radius: 0.5rem;
+  --radius: 1rem;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
   @apply font-sans antialiased bg-background text-foreground selection:bg-primary selection:text-white;
+  background-image:
+    radial-gradient(ellipse at 9% 8%, rgb(255 218 231 / 28%), transparent 29rem),
+    radial-gradient(ellipse at 94% 24%, rgb(224 217 255 / 28%), transparent 32rem);
+}
+
+.hero-section {
+  background:
+    radial-gradient(ellipse at 76% 44%, rgb(241 226 255 / 42%), transparent 32rem),
+    linear-gradient(135deg, #fffaf7 0%, #fff8f8 50%, #f8f5ff 100%);
+}
+
+.hero-blush {
+  position: absolute;
+  width: 21rem;
+  height: 21rem;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero-blush-one {
+  top: 8%;
+  right: -7rem;
+  background: #e8c9ff;
+}
+
+.hero-blush-two {
+  bottom: -8rem;
+  left: -9rem;
+  background: #ffc9dc;
+}
+
+.hero-nav {
+  background: rgb(255 255 255 / 74%);
+  border: 1px solid rgb(255 255 255 / 85%);
+  box-shadow: 0 10px 35px rgb(75 39 61 / 6%);
+  backdrop-filter: blur(16px);
+}
+
+.hero-eyebrow {
+  color: hsl(var(--primary));
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid rgb(196 62 117 / 16%);
+  font: 500 0.7rem 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+.hero-title {
+  font: 600 clamp(3.35rem, 7vw, 6.15rem)/0.98 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.055em;
+}
+
+.hero-title span {
+  color: hsl(var(--primary));
+  font-style: italic;
+}
+
+.hero-button-primary {
+  color: white;
+  background: hsl(var(--primary));
+  box-shadow: 0 10px 24px rgb(196 62 117 / 20%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgb(196 62 117 / 28%);
+}
+
+.hero-button-secondary {
+  color: hsl(var(--foreground));
+  background: rgb(255 255 255 / 68%);
+  border: 1px solid hsl(var(--border));
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.hero-button-secondary:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.availability-dot,
+.hero-card-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #53a67a;
+  box-shadow: 0 0 0 4px rgb(83 166 122 / 12%);
+}
+
+.hero-visual {
+  min-height: 430px;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: min(94%, 410px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(176 133 198 / 25%);
+  border-radius: 47% 53% 54% 46%;
+  transform: rotate(-24deg);
+}
+
+.hero-orbit-one {
+  border-style: dashed;
+  animation: orbit-drift 42s linear infinite;
+}
+
+.hero-orbit-two {
+  width: min(77%, 340px);
+  border-color: rgb(196 62 117 / 20%);
+  transform: rotate(38deg);
+}
+
+.hero-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(65%, 275px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 84%);
+  border-radius: 39% 61% 55% 45% / 44% 43% 57% 56%;
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 96%), transparent 28%),
+    radial-gradient(circle at 72% 72%, rgb(233 209 255 / 95%), transparent 53%),
+    linear-gradient(145deg, #ffe2ec, #f8d7e8 50%, #e6d9ff);
+  box-shadow: 0 30px 80px rgb(124 77 133 / 18%), inset 0 0 45px rgb(255 255 255 / 70%);
+  animation: orb-breathe 7s ease-in-out infinite;
+}
+
+.hero-orb::before,
+.hero-orb::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: inherit;
+}
+
+.hero-orb::before {
+  inset: 12%;
+  transform: rotate(38deg);
+}
+
+.hero-orb::after {
+  inset: 24%;
+  transform: rotate(-28deg);
+}
+
+.hero-orb-core {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  color: white;
+  border-radius: 1.8rem;
+  background: linear-gradient(145deg, #dc7ba9, #9472cb);
+  box-shadow: 0 14px 35px rgb(143 89 148 / 30%);
+  transform: rotate(-8deg);
+}
+
+.hero-floating-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  color: hsl(var(--foreground));
+  background: rgb(255 255 255 / 84%);
+  border: 1px solid rgb(255 255 255 / 95%);
+  border-radius: 1rem;
+  box-shadow: 0 14px 35px rgb(75 39 61 / 10%);
+  backdrop-filter: blur(14px);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.hero-floating-card-top {
+  top: 17%;
+  right: 3%;
+  transform: rotate(4deg);
+}
+
+.hero-floating-card-bottom {
+  bottom: 17%;
+  left: 3%;
+  transform: rotate(-4deg);
+}
+
+.hero-card-icon {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: hsl(var(--primary));
+  border-radius: 0.65rem;
+  background: #fae9f0;
+}
+
+.hero-card-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  box-shadow: none;
+  background: hsl(var(--accent));
+}
+
+.hero-side-note {
+  position: absolute;
+  right: 4%;
+  bottom: 12%;
+  color: hsl(var(--muted-foreground));
+  font: italic 0.85rem/1.5 'Playfair Display', Georgia, serif;
+  transform: rotate(-8deg);
+}
+
+.hero-bottom-line {
+  border-color: rgb(124 80 101 / 14%);
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes orbit-drift {
+  to { transform: rotate(336deg); }
+}
+
+@media (max-width: 767px) {
+  .hero-visual {
+    min-height: 340px;
+  }
+
+  .hero-side-note {
+    right: 0;
+    bottom: 6%;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -118,13 +360,14 @@ body {
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 20px hsla(var(--primary) / 0.5);
+    text-shadow: 0 8px 30px rgb(196 62 117 / 14%);
   }
   .box-glow {
-    box-shadow: 0 0 30px hsla(var(--primary) / 0.1);
+    box-shadow: 0 15px 40px rgb(87 57 78 / 8%);
   }
   .glass-panel {
-    @apply bg-card/40 backdrop-blur-xl border border-white/5;
+    @apply bg-white/75 backdrop-blur-xl border border-rose-100;
+    box-shadow: 0 14px 45px rgb(87 57 78 / 6%);
   }
 }
 

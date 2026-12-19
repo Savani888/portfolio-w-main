@@ -8,24 +8,20 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
-import { DeveloperActivity } from "@/components/DeveloperActivity";
 import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
-import { AiAssistant } from "@/components/AiAssistant";
 
 const queryClient = new QueryClient();
 
 function Portfolio() {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-white dark">
+    <div className="min-h-screen w-full bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-white">
       <Hero />
       <About />
       <Projects />
       <Skills />
-      <DeveloperActivity />
       <Achievements />
       <Contact />
-      <AiAssistant />
     </div>
   );
 }

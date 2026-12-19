@@ -3,35 +3,40 @@ import { Database, Layout, Terminal, BrainCircuit, Cpu } from 'lucide-react';
 
 const SKILL_CATEGORIES = [
   {
-    title: "AI & Machine Learning",
+    title: "Data Science & Analytics",
     icon: <BrainCircuit className="text-primary w-6 h-6" />,
-    skills: ["PyTorch", "LangChain", "LangGraph", "LlamaIndex", "Transformers", "vLLM", "PEFT (LoRA)", "spaCy", "MLflow"]
+    skills: ["Pandas", "NumPy", "Data Analysis", "EDA", "Data Cleaning", "Statistical Analysis", "Data Visualization", "KPI Tracking", "Machine Learning"]
   },
   {
-    title: "Web & Backend",
+    title: "AI & Machine Learning",
     icon: <Layout className="text-secondary w-6 h-6" />,
-    skills: ["React", "Next.js", "Node.js", "FastAPI", "NestJS", "Flask", "Express", "Tailwind CSS"]
+    skills: ["PyTorch", "Transformers", "LangChain", "LangGraph", "Tool Calling", "Context Engineering", "Memory Management", "MLflow"]
   },
   {
-    title: "Languages",
+    title: "Programming",
     icon: <Terminal className="text-accent w-6 h-6" />,
-    skills: ["Python", "JavaScript", "TypeScript", "SQL", "C"]
+    skills: ["Python", "SQL", "JavaScript", "TypeScript", "C", "Java", "Data Structures & Algorithms"]
   },
   {
     title: "Databases & Vector Stores",
     icon: <Database className="text-primary w-6 h-6" />,
-    skills: ["PostgreSQL", "MongoDB", "Redis", "Pinecone", "Neo4j"]
+    skills: ["PostgreSQL", "MongoDB", "Redis", "Neo4j", "FAISS", "Pinecone"]
   },
   {
-    title: "DevOps & Infrastructure",
+    title: "BI, Tools & Infrastructure",
     icon: <Cpu className="text-secondary w-6 h-6" />,
-    skills: ["Kubernetes", "Docker", "Git", "Linux"]
+    skills: ["Power BI", "Excel", "Git", "Linux", "Docker", "Kubernetes"]
+  },
+  {
+    title: "Web & Backend",
+    icon: <Layout className="text-secondary w-6 h-6" />,
+    skills: ["React", "Next.js", "Node.js", "FastAPI", "Flask", "Express"]
   }
 ];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 relative bg-black/40 border-y border-white/5">
+    <section id="skills" className="py-24 relative bg-white/35 border-y border-primary/10">
       <div className="container mx-auto px-6 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -39,11 +44,11 @@ export function Skills() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-white flex items-center gap-4 mb-4">
+          <h2 className="text-3xl font-bold text-foreground flex items-center gap-4 mb-4">
             <span className="w-12 h-[1px] bg-primary"></span>
-            Capability Matrix
+            Skills & tools
           </h2>
-          <p className="text-muted-foreground font-mono">Technical competencies and system proficiency.</p>
+          <p className="text-muted-foreground font-mono">Technologies and methods from my work and studies.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -60,14 +65,14 @@ export function Skills() {
                 <div className="p-3 bg-white/5 rounded-xl border border-white/10">
                   {category.icon}
                 </div>
-                <h3 className="font-semibold text-white">{category.title}</h3>
+                <h3 className="font-semibold text-foreground">{category.title}</h3>
               </div>
 
               <div className="flex flex-wrap gap-2">
                 {category.skills.map(skill => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-xs font-mono text-muted-foreground bg-black/40 rounded border border-white/5 hover:text-white hover:border-white/20 transition-colors"
+                    className="px-3 py-1.5 text-xs font-mono text-muted-foreground bg-primary/5 rounded border border-primary/10 hover:text-primary hover:border-primary/25 transition-colors"
                   >
                     {skill}
                   </span>

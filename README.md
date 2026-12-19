@@ -103,9 +103,25 @@ Deploy the contents of:
 artifacts/portfolio/dist/public
 ```
 
-For platforms such as Vercel, Netlify, or static hosting, use:
+### GitHub Pages
+
+The GitHub Actions workflow builds and publishes the portfolio when changes are pushed to `main`.
+Enable **Settings → Pages → Build and deployment → Source → GitHub Actions** once in the repository.
+After the workflow completes, the site is available at:
+
+```text
+https://savani888.github.io/portfolio-w-main/
+```
+
+The site is a static build and does not require a running local or backend server. The published PDF
+resume is available from the hero section.
+
+### Other static hosts
+
+For platforms such as Vercel, Netlify, or other static hosting, use:
 
 - Build command: `PORT=4173 BASE_PATH=/ pnpm --filter @workspace/portfolio run build`
 - Publish directory: `artifacts/portfolio/dist/public`
 
-If deploying under a subpath, set `BASE_PATH` to that subpath during the build.
+If deploying under a subpath, set `BASE_PATH` to that subpath during the build. `PORT` defaults to
+`4173` and `BASE_PATH` defaults to `/`, so neither is required for a standard build.

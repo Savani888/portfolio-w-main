@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 
 const FOCUS_AREAS = [
-  "AI Agents",
-  "LLM Pipelines",
-  "Backend Systems",
-  "FastAPI + LangChain",
-  "RAG Systems"
+  "Data Science",
+  "Statistical Analysis",
+  "Machine Learning",
+  "LLM Evaluation",
+  "AI Systems"
 ];
 
 export function About() {
@@ -20,20 +20,20 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl font-bold mb-8 text-white flex items-center gap-4">
+            <h2 className="text-3xl font-bold mb-8 text-foreground flex items-center gap-4">
               <span className="w-12 h-[1px] bg-primary"></span>
-              System Configuration
+              About me
             </h2>
             
             <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
               <p>
-                <strong className="text-white">BTech AI/ML student (2023–2027)</strong> at Vishwakarma University with a CGPA of 8.09.
+                I’m a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at
+                {" "}<strong className="text-white">Vishwakarma University</strong>, with a current CGPA of 8.2.
               </p>
               <p>
-                Previously, Technical Manager Intern at <span className="text-secondary">Skyflo</span>, where I triaged GitHub issues, conducted ecosystem analysis, and designed architecture diagrams for scalable systems.
-              </p>
-              <p className="text-2xl text-white font-medium border-l-4 border-primary pl-6 py-2 mt-8 bg-gradient-to-r from-primary/10 to-transparent">
-                "Building real-world AI systems, not demos."
+                As a Technical Manager Intern at <span className="text-secondary">Skyflo</span>, I coordinated open-source
+                contributor workflows, explored Kubernetes, DevOps, and AI agent ecosystems, and improved project
+                documentation while collaborating with the founder on sprint priorities and product roadmap decisions.
               </p>
             </div>
           </motion.div>
@@ -46,16 +46,22 @@ export function About() {
             className="glass-panel p-8 rounded-2xl relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 blur-[60px]" />
-            <h3 className="font-mono text-sm text-primary mb-6 uppercase tracking-widest">Active Modules</h3>
+            <h3 className="font-mono text-sm text-primary mb-6 uppercase tracking-widest">Areas of focus</h3>
             <div className="flex flex-wrap gap-3">
-              {FOCUS_AREAS.map((area, idx) => (
+              {FOCUS_AREAS.map((area) => (
                 <div
                   key={area}
-                  className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-mono text-white/90 hover:border-primary/50 hover:bg-primary/10 transition-colors cursor-default"
+                  className="px-4 py-2 rounded-lg bg-white/65 border border-primary/15 text-sm font-mono text-foreground"
                 >
                   {area}
                 </div>
               ))}
+            </div>
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <p className="font-mono text-xs text-primary uppercase tracking-widest mb-2">Education</p>
+              <h3 className="text-foreground font-semibold">BTech, Computer Science (AI/ML)</h3>
+              <p className="text-sm text-muted-foreground mt-1">Vishwakarma University · 2023—2027</p>
+              <p className="text-sm text-muted-foreground">CGPA: 8.2</p>
             </div>
           </motion.div>
 
