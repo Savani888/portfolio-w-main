@@ -61,7 +61,7 @@ export function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
               <span className="availability-dot" />
-              Open to Generative AI opportunities
+              Open to opportunities
               <span className="hidden sm:inline text-primary/50">✳</span>
               Vishwakarma University · BTech AI/ML
             </div>

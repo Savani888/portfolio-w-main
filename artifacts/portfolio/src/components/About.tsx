@@ -28,7 +28,7 @@ export function About() {
             <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
               <p>
                 I’m a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at
-                {" "}<strong className="text-white">Vishwakarma University</strong>, with a current CGPA of 8.2.
+                {" "}<strong className="text-primary font-semibold">Vishwakarma University</strong>, with a current CGPA of 8.2.
               </p>
               <p>
                 As a Technical Manager Intern at <span className="text-secondary">Skyflo</span>, I coordinated open-source
